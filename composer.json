@@ -1,7 +1,7 @@
 {
   "name": "mygento/module-content",
   "type": "magento2-module",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "license": "OSL-3.0",
   "homepage": "https://github.com/mygento/module-content",
   "description": "Mygento Content Import Export",

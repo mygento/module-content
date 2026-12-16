@@ -53,7 +53,7 @@ class ExportCmsPage extends AbstractExport
      * @param OutputInterface $output
      * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $ids = $input->getOption(self::IDENTIFIER);
         if (is_array($ids) && count($ids) > 0) {
