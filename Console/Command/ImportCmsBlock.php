@@ -54,7 +54,7 @@ class ImportCmsBlock extends AbstractImport
     /**
      * Configures the current command.
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('setup:content:import-cms-block')
             ->setDescription('Import CMS Blocks from files')
@@ -63,8 +63,8 @@ class ImportCmsBlock extends AbstractImport
     }
 
     /**
-     * @param Symfony\Component\Console\Input\InputInterface $input
-     * @param Symfony\Component\Console\Output\OutputInterface $output
+     * @param InputInterface $input
+     * @param OutputInterface $output
      * @return int
      */
     protected function execute(InputInterface $input, OutputInterface $output): int

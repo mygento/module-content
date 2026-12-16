@@ -39,7 +39,7 @@ class CmsPage extends \Mygento\Content\Controller\Adminhtml\Export
 
     /**
      * Execute action based on request and return result
-     * @return \Magento\Framework\Controller\ResultInterface|ResponseInterface
+     * @return \Magento\Framework\Controller\ResultInterface|\Magento\Framework\App\ResponseInterface
      */
     public function execute()
     {

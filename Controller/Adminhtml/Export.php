@@ -84,7 +84,7 @@ abstract class Export extends \Magento\Backend\App\Action
 
     /**
      * @param string $entity
-     * @param type $item
+     * @param \Magento\Cms\Model\Block|\Magento\Cms\Model\Page $item
      * @return string
      */
     protected function getFile(string $entity, $item)

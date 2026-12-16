@@ -39,7 +39,7 @@ class CmsBlock extends \Mygento\Content\Controller\Adminhtml\Import
 
     /**
      * Execute action based on request and return result
-     * @return \Magento\Framework\Controller\ResultInterface|ResponseInterface
+     * @return \Magento\Framework\Controller\ResultInterface|\Magento\Framework\App\ResponseInterface
      */
     public function execute()
     {
@@ -48,7 +48,7 @@ class CmsBlock extends \Mygento\Content\Controller\Adminhtml\Import
         $result = $this->repo->getList($this->builder->create());
 
         foreach ($result->getItems() as $item) {
-            /** @var \Magento\Cms\Api\Data\BlockInterace $item */
+            /** @var \Magento\Cms\Model\Block $item */
             $this->writeFile(
                 'block_' . $item->getIdentifier() . '_' . $item->getStoreCode() . '.txt',
                 $item->getContent(),

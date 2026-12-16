@@ -40,7 +40,7 @@ class ExportCmsPage extends AbstractExport
     /**
      * Configures the current command.
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('setup:content:export-cms-page')
             ->setDescription('Export CMS Pages to files')

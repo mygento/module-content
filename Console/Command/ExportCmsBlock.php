@@ -40,7 +40,7 @@ class ExportCmsBlock extends AbstractExport
     /**
      * Configures the current command.
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('setup:content:export-cms-block')
             ->setDescription('Export CMS Blocks to files')
@@ -49,8 +49,8 @@ class ExportCmsBlock extends AbstractExport
     }
 
     /**
-     * @param Symfony\Component\Console\Input\InputInterface $input
-     * @param Symfony\Component\Console\Output\OutputInterface $output
+     * @param InputInterface $input
+     * @param OutputInterface $output
      * @return int
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -75,7 +75,7 @@ class ExportCmsBlock extends AbstractExport
         );
 
         foreach ($result->getItems() as $item) {
-            /** @var \Magento\Cms\Api\Data\BlockInterace $item */
+            /** @var \Magento\Cms\Api\Data\BlockInterface $item */
             $progress->setMessage($item->getIdentifier());
 
             try {
