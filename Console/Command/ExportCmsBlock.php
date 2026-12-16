@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2026 Mygento (https://www.mygento.ru)
  * @package Mygento_Content
  */
 
@@ -31,7 +31,7 @@ class ExportCmsBlock extends AbstractExport
         \Mygento\Content\Helper\Data $helper,
         \Magento\Framework\Filesystem $fs,
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
-        \Magento\Framework\Api\SearchCriteriaBuilder $builder
+        \Magento\Framework\Api\SearchCriteriaBuilder $builder,
     ) {
         parent::__construct($helper, $fs, $directory, $builder);
         $this->repo = $repo;
@@ -71,7 +71,7 @@ class ExportCmsBlock extends AbstractExport
         $output->setDecorated(true);
         $progress = new ProgressBar($output, $result->getTotalCount());
         $progress->setFormat(
-            '<comment>Exporting block %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%'
+            '<comment>Exporting block %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%',
         );
 
         foreach ($result->getItems() as $item) {
@@ -83,7 +83,7 @@ class ExportCmsBlock extends AbstractExport
                     $this->getFile('block', $item),
                     $this->helper->dumpContent('block', $item),
                     'cms',
-                    $input->getOption(self::FORCE_RUN)
+                    $input->getOption(self::FORCE_RUN),
                 );
             } catch (\Magento\Framework\Exception\FileSystemException $e) {
                 $output->writeln('');

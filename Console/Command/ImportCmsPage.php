@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2026 Mygento (https://www.mygento.ru)
  * @package Mygento_Content
  */
 
@@ -43,7 +43,7 @@ class ImportCmsPage extends AbstractImport
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
         \Magento\Framework\Filesystem\Driver\File $file,
         \Magento\Framework\Api\SearchCriteriaBuilder $builder,
-        \Magento\Store\Model\StoreManagerInterface $storeManager
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
     ) {
         parent::__construct($helper, $directory, $file, $builder, $storeManager);
 
@@ -74,7 +74,7 @@ class ImportCmsPage extends AbstractImport
 
         $progress = new ProgressBar($output, count($files));
         $progress->setFormat(
-            '<comment>%message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%'
+            '<comment>%message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%',
         );
 
         foreach ($files as $file) {
@@ -94,7 +94,7 @@ class ImportCmsPage extends AbstractImport
                 $this->builder
                     ->addFilter('store_id', $store, 'eq')
                     ->addFilter(\Magento\Cms\Api\Data\BlockInterface::IDENTIFIER, $id, 'eq')
-                    ->create()
+                    ->create(),
             );
 
             if ($result->getTotalCount() > 0) {
@@ -105,7 +105,7 @@ class ImportCmsPage extends AbstractImport
                 } else {
                     $output->writeln('');
                     $output->writeln(
-                        '<info>' . __('Skip %1, Page exists', $name) . '</info>'
+                        '<info>' . __('Skip %1, Page exists', $name) . '</info>',
                     );
                 }
 
@@ -134,7 +134,7 @@ class ImportCmsPage extends AbstractImport
                 $this->helper->fillEntity(
                     'page',
                     $data,
-                    $entity
+                    $entity,
                 );
                 $this->repo->save($entity);
                 break;
@@ -158,7 +158,7 @@ class ImportCmsPage extends AbstractImport
             $this->helper->fillEntity(
                 'page',
                 array_merge($data, ['store' => $storeId, 'identity' => $id]),
-                $entity
+                $entity,
             );
             $this->repo->save($entity);
         } catch (\Exception $e) {

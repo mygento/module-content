@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2026 Mygento (https://www.mygento.ru)
  * @package Mygento_Content
  */
 
@@ -23,7 +23,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         string $entity,
         string $identity,
         string $store,
-        $id = null
+        $id = null,
     ): string {
         switch ($entity) {
             case 'page':
