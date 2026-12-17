@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -51,7 +51,7 @@ abstract class Export extends \Magento\Backend\App\Action
         \Magento\Framework\Filesystem $fs,
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
         \Magento\Framework\Api\SearchCriteriaBuilder $builder,
-        \Magento\Backend\App\Action\Context $context
+        \Magento\Backend\App\Action\Context $context,
     ) {
         parent::__construct($context);
 
@@ -84,7 +84,7 @@ abstract class Export extends \Magento\Backend\App\Action
 
     /**
      * @param string $entity
-     * @param type $item
+     * @param \Magento\Cms\Model\Block|\Magento\Cms\Model\Page $item
      * @return string
      */
     protected function getFile(string $entity, $item)
@@ -93,7 +93,7 @@ abstract class Export extends \Magento\Backend\App\Action
             $entity,
             $item->getIdentifier(),
             $item->getStoreCode(),
-            $item->getId()
+            $item->getId(),
         );
     }
 }

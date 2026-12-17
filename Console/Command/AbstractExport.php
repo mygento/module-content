@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -51,7 +51,7 @@ abstract class AbstractExport extends \Symfony\Component\Console\Command\Command
         \Mygento\Content\Helper\Data $helper,
         \Magento\Framework\Filesystem $fs,
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
-        \Magento\Framework\Api\SearchCriteriaBuilder $builder
+        \Magento\Framework\Api\SearchCriteriaBuilder $builder,
     ) {
         $this->fs = $fs;
         $this->directory = $directory;
@@ -91,7 +91,7 @@ abstract class AbstractExport extends \Symfony\Component\Console\Command\Command
     {
         if (!$item->getStoreCode()) {
             throw new \Magento\Framework\Exception\FileSystemException(
-                __('Block %1 does not have store', $item->getIdentifier())
+                __('Block %1 does not have store', $item->getIdentifier()),
             );
         }
 
@@ -99,7 +99,7 @@ abstract class AbstractExport extends \Symfony\Component\Console\Command\Command
             $entity,
             $item->getIdentifier(),
             $item->getStoreCode(),
-            $item->getId()
+            $item->getId(),
         );
     }
 
@@ -113,21 +113,21 @@ abstract class AbstractExport extends \Symfony\Component\Console\Command\Command
                 self::FORCE_RUN,
                 '-f',
                 InputOption::VALUE_NONE,
-                'Overwrite'
+                'Overwrite',
             ),
             new InputOption(
                 self::IDENTIFIER,
                 '-i',
                 InputOption::VALUE_IS_ARRAY | InputOption::VALUE_OPTIONAL,
                 'List of Identifiers',
-                []
+                [],
             ),
             new InputOption(
                 self::STORE,
                 '-s',
                 InputOption::VALUE_IS_ARRAY | InputOption::VALUE_OPTIONAL,
                 'List of Stores',
-                []
+                [],
             ),
         ];
     }

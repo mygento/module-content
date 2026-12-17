@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -43,7 +43,7 @@ class ImportCmsBlock extends AbstractImport
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
         \Magento\Framework\Filesystem\Driver\File $file,
         \Magento\Framework\Api\SearchCriteriaBuilder $builder,
-        \Magento\Store\Model\StoreManagerInterface $storeManager
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
     ) {
         parent::__construct($helper, $directory, $file, $builder, $storeManager);
 
@@ -54,7 +54,7 @@ class ImportCmsBlock extends AbstractImport
     /**
      * Configures the current command.
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('setup:content:import-cms-block')
             ->setDescription('Import CMS Blocks from files')
@@ -63,18 +63,18 @@ class ImportCmsBlock extends AbstractImport
     }
 
     /**
-     * @param Symfony\Component\Console\Input\InputInterface $input
-     * @param Symfony\Component\Console\Output\OutputInterface $output
-     * @return int|null
+     * @param InputInterface $input
+     * @param OutputInterface $output
+     * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->setDecorated(true);
         $files = $this->getFiles('cms', 'block|');
 
         $progress = new ProgressBar($output, count($files));
         $progress->setFormat(
-            '<comment>Importing block %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%'
+            '<comment>Importing block %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%',
         );
 
         foreach ($files as $file) {
@@ -94,7 +94,7 @@ class ImportCmsBlock extends AbstractImport
                 $this->builder
                     ->addFilter('store_id', $store, 'eq')
                     ->addFilter(\Magento\Cms\Api\Data\BlockInterface::IDENTIFIER, $id, 'eq')
-                    ->create()
+                    ->create(),
             );
 
             if ($result->getTotalCount() > 0) {
@@ -105,7 +105,7 @@ class ImportCmsBlock extends AbstractImport
                 } else {
                     $output->writeln('');
                     $output->writeln(
-                        '<info>' . __('Skip %1, Block exists', $name) . '</info>'
+                        '<info>' . __('Skip %1, Block exists', $name) . '</info>',
                     );
                 }
 
@@ -132,7 +132,7 @@ class ImportCmsBlock extends AbstractImport
                 $this->helper->fillEntity(
                     'block',
                     $data,
-                    $entity
+                    $entity,
                 );
                 $this->repo->save($entity);
                 break;
@@ -156,7 +156,7 @@ class ImportCmsBlock extends AbstractImport
             $this->helper->fillEntity(
                 'block',
                 array_merge($data, ['store' => $storeId, 'identity' => $id]),
-                $entity
+                $entity,
             );
             $this->repo->save($entity);
         } catch (\Exception $e) {

@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -62,7 +62,7 @@ abstract class AbstractImport extends \Symfony\Component\Console\Command\Command
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
         \Magento\Framework\Filesystem\Driver\File $file,
         \Magento\Framework\Api\SearchCriteriaBuilder $builder,
-        \Magento\Store\Model\StoreManagerInterface $storeManager
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
     ) {
         parent::__construct();
 
@@ -134,7 +134,7 @@ abstract class AbstractImport extends \Symfony\Component\Console\Command\Command
                 self::FORCE_RUN,
                 '-f',
                 InputOption::VALUE_NONE,
-                'Overwrite'
+                'Overwrite',
             ),
         ];
     }

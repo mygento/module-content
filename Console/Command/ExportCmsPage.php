@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -31,7 +31,7 @@ class ExportCmsPage extends AbstractExport
         \Mygento\Content\Helper\Data $helper,
         \Magento\Framework\Filesystem $fs,
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
-        \Magento\Framework\Api\SearchCriteriaBuilder $builder
+        \Magento\Framework\Api\SearchCriteriaBuilder $builder,
     ) {
         parent::__construct($helper, $fs, $directory, $builder);
         $this->repo = $repo;
@@ -40,7 +40,7 @@ class ExportCmsPage extends AbstractExport
     /**
      * Configures the current command.
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('setup:content:export-cms-page')
             ->setDescription('Export CMS Pages to files')
@@ -53,7 +53,7 @@ class ExportCmsPage extends AbstractExport
      * @param OutputInterface $output
      * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $ids = $input->getOption(self::IDENTIFIER);
         if (is_array($ids) && count($ids) > 0) {
@@ -71,7 +71,7 @@ class ExportCmsPage extends AbstractExport
         $output->setDecorated(true);
         $progress = new ProgressBar($output, $result->getTotalCount());
         $progress->setFormat(
-            '<comment>Exporting page %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%'
+            '<comment>Exporting page %message%</comment> %current%/%max% [%bar%] %percent:3s%% %elapsed%',
         );
 
         foreach ($result->getItems() as $item) {
@@ -83,7 +83,7 @@ class ExportCmsPage extends AbstractExport
                     $this->getFile('page', $item),
                     $this->helper->dumpContent('page', $item),
                     'cms',
-                    $input->getOption(self::FORCE_RUN)
+                    $input->getOption(self::FORCE_RUN),
                 );
             } catch (\Magento\Framework\Exception\FileSystemException $e) {
                 $output->writeln('');

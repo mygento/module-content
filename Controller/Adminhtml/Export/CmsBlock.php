@@ -2,7 +2,7 @@
 
 /**
  * @author Mygento Team
- * @copyright 2019-2022 Mygento (https://www.mygento.ru)
+ * @copyright 2019-2027 Mygento (https://www.mygento.com)
  * @package Mygento_Content
  */
 
@@ -31,7 +31,7 @@ class CmsBlock extends \Mygento\Content\Controller\Adminhtml\Export
         \Magento\Framework\Filesystem $fs,
         \Magento\Framework\App\Filesystem\DirectoryList $directory,
         \Magento\Framework\Api\SearchCriteriaBuilder $builder,
-        \Magento\Backend\App\Action\Context $context
+        \Magento\Backend\App\Action\Context $context,
     ) {
         parent::__construct($helper, $jsonResult, $fs, $directory, $builder, $context);
         $this->repo = $repo;
@@ -39,7 +39,7 @@ class CmsBlock extends \Mygento\Content\Controller\Adminhtml\Export
 
     /**
      * Execute action based on request and return result
-     * @return \Magento\Framework\Controller\ResultInterface|ResponseInterface
+     * @return \Magento\Framework\App\ResponseInterface|\Magento\Framework\Controller\ResultInterface
      */
     public function execute()
     {
@@ -48,11 +48,11 @@ class CmsBlock extends \Mygento\Content\Controller\Adminhtml\Export
         $result = $this->repo->getList($this->builder->create());
 
         foreach ($result->getItems() as $item) {
-            /** @var \Magento\Cms\Api\Data\BlockInterace $item */
+            /** @var \Magento\Cms\Api\Data\BlockInterface $item */
             $this->writeFile(
                 $this->getFile('block', $item),
                 $this->helper->dumpContent('block', $item),
-                'cms'
+                'cms',
             );
         }
 
